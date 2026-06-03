@@ -1,0 +1,1 @@
+import "./miniSyscoShop-home-mfe";

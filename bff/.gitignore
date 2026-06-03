@@ -1,0 +1,47 @@
+### Logs ###
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+### Runtime Data ###
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+### Coverage ###
+coverage/
+.nyc_output/
+
+### Node.js ###
+node_modules/
+jspm_packages/
+bower_components/
+.npm
+.node_repl_history
+.yarn-integrity
+.lock-wscript
+
+### Build Outputs ###
+lib-cov/
+build/Release/
+.next/
+dist/
+
+### TypeScript ###
+typings/
+
+### Environment Files ###
+.env
+
+### Tooling ###
+.grunt
+.eslintcache
+
+### Package Archives ###
+*.tgz
+
+### OS Files ###
+.DS_Store

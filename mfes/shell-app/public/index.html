@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sysco Shop</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/systemjs@6.14.2/dist/system.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/systemjs@6.14.2/dist/extras/amd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/systemjs@6.14.2/dist/extras/named-exports.js"></script>
+
+    <!-- Import map only needed for MFEs — single-spa is bundled into root-config now -->
+    <script type="systemjs-importmap">
+    {
+      "imports": {
+        "react":            "https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js",
+        "react-dom":        "https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js",
+        "react-router": "https://cdn.jsdelivr.net/npm/react-router@6.22.0/dist/umd/react-router.development.js",
+        "react-router-dom": "https://cdn.jsdelivr.net/npm/react-router-dom@6.22.0/dist/umd/react-router-dom.development.js",
+        "single-spa":       "https://cdn.jsdelivr.net/npm/single-spa@5.9.3/lib/system/single-spa.min.js",
+        "@remix-run/router": "https://cdn.jsdelivr.net/npm/@remix-run/router@1.15.3/dist/router.umd.min.js",
+
+        "@app/home":    "http://localhost:3004/miniSyscoShop-home-mfe.js",
+        "@app/product": "http://localhost:3001/miniSyscoShop-product-mfe.js",
+        "@app/cart":    "http://localhost:3002/miniSyscoShop-cart-mfe.js",
+        "@app/user":    "http://localhost:3003/miniSyscoShop-user-mfe.js"
+      }
+    }
+    </script>
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: #f8fafc;
+      }
+
+      .shell-header {
+        background-color: #1a3c5e;
+        color: #fff;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      }
+
+      .header-inner {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .header-logo {
+        font-size: 1.3rem;
+        font-weight: 800;
+        cursor: pointer;
+        letter-spacing: -0.3px;
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .header-nav { display: flex; gap: 8px; }
+
+      .header-nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 8px 14px;
+        border-radius: 6px;
+        transition: background 0.15s ease;
+      }
+
+      .header-nav a:hover { background: rgba(255,255,255,0.12); }
+
+      #mfe-mount { flex: 1; }
+
+      .shell-footer {
+        background-color: #1a3c5e;
+        color: rgba(255,255,255,0.7);
+        text-align: center;
+        padding: 24px;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="shell-header">
+      <div class="header-inner">
+        <a class="header-logo" href="/">🛒 Sysco Shop</a>
+        <nav class="header-nav">
+          <a href="/">Home</a>
+          <a href="/products">Products</a>
+          <a href="/cart">Cart</a>
+          <a href="/user">Account</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="mfe-mount"></div>
+
+    <footer class="shell-footer">
+      <p>© <span id="year"></span> Sysco Shop. All rights reserved.</p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <!-- root-config.js injected here by webpack automatically -->
+  </body>
+</html>

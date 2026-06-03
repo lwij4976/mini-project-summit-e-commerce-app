@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home MFE (standalone)</title>
+    <script src="https://cdn.jsdelivr.net/npm/systemjs@6.14.2/dist/system.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/systemjs@6.14.2/dist/extras/amd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/systemjs@6.14.2/dist/extras/named-exports.js"></script>
+    <script type="systemjs-importmap">
+    {
+      "imports": {
+        "react":            "https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js",
+        "react-dom":        "https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js",
+        "react-router": "https://cdn.jsdelivr.net/npm/react-router@6.22.0/dist/umd/react-router.development.js",
+        "react-router-dom": "https://cdn.jsdelivr.net/npm/react-router-dom@6.22.0/dist/umd/react-router-dom.development.js",
+        "single-spa":       "https://cdn.jsdelivr.net/npm/single-spa@5.9.3/lib/system/single-spa.min.js",
+        "@remix-run/router": "https://cdn.jsdelivr.net/npm/@remix-run/router@1.15.3/dist/router.umd.min.js"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      System.import("http://localhost:3004/miniSyscoShop-home-mfe.js").then(module => {
+        module.bootstrap({}).then(() =>
+          module.mount({ domElement: document.getElementById("root"), name: "@app/home" })
+        );
+      });
+    </script>
+  </body>
+</html>
